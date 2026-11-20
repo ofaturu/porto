@@ -15,7 +15,7 @@
     ],
     "image": "/uploads/1795107381884-bb4ad2d81d4da4378dc4e497fb953d98.jpg",
     "featured": true,
-    "githubUrl": "https://github.com",
+    "githubUrl": "https://github.com/ofaturu/404-Health-Not-Found",
     "metrics": "Stable in this Economy",
     "orbit": {
       "initialAngle": 0.15,
@@ -24,27 +24,26 @@
       "speed": 0.08,
       "cardWidth": 260,
       "depth": 1.05
-    }
+    },
+    "liveUrl": ""
   },
   {
     "id": "project-chronicle",
-    "title": "Chronicle Studio",
-    "tagline": "Minimalist Markdown Workspace & Knowledge Base",
-    "description": "An offline-first desktop editorial workspace engineered with TypeScript, React, and local SQLite syncing. Focuses on typographic distraction-free writing and bidirectional linking.",
+    "title": "FTrans",
+    "tagline": "Just One Click to Get Your Car",
+    "description": "A web-based application for renting luxury and premium vehicles, built using native PHP. The application features a modern, responsive interface and a comprehensive suite of functions—including an automated booking system, digital payment integration, real-time notifications, an OTP-based email verification system, and the ability to export reports in multiple formats.",
     "category": "Web App",
-    "year": "2024",
+    "year": "2025",
     "technologies": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "SQLite",
-      "Tailwind CSS"
+      "PHP",
+      "CoreUI",
+      "Bootstrap"
     ],
-    "image": "/uploads/1795107386049-b1adb9c6bc4bd22db0a8dfc9d468ad5b.jpg",
+    "image": "/uploads/1795139135738-Screenshot_2026-11-20_084521.png",
     "featured": true,
-    "liveUrl": "https://example.com",
-    "githubUrl": "https://github.com",
-    "metrics": "Sub-15ms search across 10k notes",
+    "liveUrl": "https://ftrans.xo.je/",
+    "githubUrl": "https://github.com/ofaturu/PemrogramanWeb_1/tree/main/ftrans",
+    "metrics": "",
     "orbit": {
       "initialAngle": 1.8,
       "radiusX": 380,
