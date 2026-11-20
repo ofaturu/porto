@@ -1,0 +1,116 @@
+.journey-section {
+  border-top: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.journey-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.journey-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.journey-item:first-child {
+  padding-top: 0;
+}
+
+.journey-item:last-child {
+  border-bottom: none;
+}
+
+.journey-item__time-col {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.journey-item__year {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.journey-item__node {
+  position: absolute;
+  right: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--text-primary);
+}
+
+.journey-item__content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.journey-item__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.journey-item__title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.journey-item__role {
+  color: var(--accent-muted);
+}
+
+.journey-item__desc {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.journey-item__tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.journey-item__tag {
+  font-size: 0.6875rem;
+  padding: 2px 7px;
+  background-color: rgba(22, 22, 22, 0.04);
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+}
+
+@media (max-width: 768px) {
+  .journey-item {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 2rem 0;
+  }
+
+  .journey-item__time-col {
+    border-right: none;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+
+  .journey-item__node {
+    display: none;
+  }
+}

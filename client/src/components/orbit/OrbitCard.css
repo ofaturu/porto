@@ -1,0 +1,148 @@
+.orbit-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -100px;
+  margin-left: -125px;
+  width: 250px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+  outline: none;
+}
+
+.orbit-card:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+.orbit-card__glass {
+  background: rgba(250, 249, 246, 0.82);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.orbit-card--hovered .orbit-card__glass {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--text-primary);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+.orbit-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1;
+}
+
+.orbit-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.orbit-card__category {
+  font-size: 0.625rem;
+  color: var(--text-secondary);
+}
+
+.orbit-card__year {
+  font-size: 0.625rem;
+  color: var(--text-muted);
+}
+
+.orbit-card__action-icon {
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.orbit-card--hovered .orbit-card__action-icon {
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+.orbit-card__thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #ece9e2;
+  border: 1px solid var(--border-hairline);
+}
+
+.orbit-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.orbit-card--hovered .orbit-card__img {
+  transform: scale(1.04);
+}
+
+.orbit-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.orbit-card__title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.orbit-card__tagline {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.orbit-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.orbit-card__tech {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.orbit-card__tech-tag {
+  font-size: 0.625rem;
+  padding: 1px 4px;
+  background-color: rgba(22, 22, 22, 0.04);
+  color: var(--text-secondary);
+  border-radius: 2px;
+}
+
+.orbit-card__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  color: var(--text-secondary);
+  border-radius: 2px;
+  transition: color var(--transition-fast);
+}
+
+.orbit-card__link:hover {
+  color: var(--text-primary);
+}

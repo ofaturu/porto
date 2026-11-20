@@ -1,0 +1,29 @@
+.editorial-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  line-height: 1.2;
+}
+
+.editorial-badge--subtle {
+  background-color: rgba(22, 22, 22, 0.04);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.editorial-badge--outline {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-medium);
+}
+
+.editorial-badge--accent {
+  background-color: var(--accent-soft);
+  color: var(--accent-active);
+  border: 1px solid rgba(94, 107, 82, 0.2);
+}

@@ -1,0 +1,21 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#E4E3DD"/>
+  <!-- Pipeline node architecture -->
+  <circle cx="120" cy="200" r="28" fill="#F0EFEA" stroke="#8A877E" stroke-width="2"/>
+  <circle cx="280" cy="140" r="24" fill="#F0EFEA" stroke="#8A877E" stroke-width="2"/>
+  <circle cx="280" cy="260" r="24" fill="#F0EFEA" stroke="#8A877E" stroke-width="2"/>
+  <circle cx="460" cy="200" r="32" fill="#F0EFEA" stroke="#484640" stroke-width="2"/>
+  
+  <line x1="148" y1="188" x2="256" y2="152" stroke="#AAA79E" stroke-width="2"/>
+  <line x1="148" y1="212" x2="256" y2="248" stroke="#AAA79E" stroke-width="2"/>
+  <line x1="304" y1="152" x2="428" y2="188" stroke="#AAA79E" stroke-width="2"/>
+  <line x1="304" y1="248" x2="428" y2="212" stroke="#AAA79E" stroke-width="2"/>
+  
+  <text x="120" y="204" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#6A675E" text-anchor="middle">INGEST</text>
+  <text x="280" y="144" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#6A675E" text-anchor="middle">QUEUE</text>
+  <text x="280" y="264" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#6A675E" text-anchor="middle">BATCH</text>
+  <text x="460" y="204" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#302F2C" text-anchor="middle">SINK</text>
+
+  <text x="60" y="60" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#77756D">NEXUS / TELEMETRY PIPELINE</text>
+  <text x="60" y="360" font-family="'Instrument Serif', serif" font-size="18" font-style="italic" fill="#525048">Event Stream Architecture &amp; Buffer Engine</text>
+</svg>

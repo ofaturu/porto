@@ -1,0 +1,12 @@
+<svg width="600" height="750" viewBox="0 0 600 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="750" fill="#E8E6E0"/>
+  <!-- Elegant editorial portrait silhouette with subtle architectural lines -->
+  <circle cx="300" cy="270" r="110" fill="#D6D4CC" />
+  <path d="M160 580 C 160 410, 440 410, 440 580 Z" fill="#D6D4CC" />
+  <circle cx="300" cy="270" r="109" stroke="#BEBBAF" stroke-width="1.5" stroke-dasharray="4 4" />
+  
+  <!-- Subtle typography badge inside placeholder -->
+  <rect x="180" y="630" width="240" height="34" rx="4" fill="#FFFFFF" fill-opacity="0.85" stroke="#D0CDC4" />
+  <text x="300" y="652" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6E6E6E" text-anchor="middle">REPLACE WITH PROFILE.PNG</text>
+  <text x="300" y="690" font-family="'Instrument Serif', serif" font-style="italic" font-size="16" fill="#8E8E8E" text-anchor="middle">Developer Portrait Anchor</text>
+</svg>
