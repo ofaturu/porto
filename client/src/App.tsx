@@ -12,7 +12,6 @@ import ContactSection from './sections/ContactSection';
 import Footer from './components/layout/Footer';
 import ProjectModal from './components/common/ProjectModal';
 import AdminDashboard from './components/admin/AdminDashboard';
-import { Sliders } from 'lucide-react';
 
 export default function App() {
   const [config, setConfig] = useState<PortfolioConfig>(defaultPortfolioConfig);
@@ -139,15 +138,15 @@ export default function App() {
         <button
           className="hud-launcher-pill"
           onClick={() => setShowAdminDashboard(true)}
-          aria-label="Open Visual CMS Admin Dashboard"
-          title="Open DataV Visual CMS Dashboard (Dev Only)"
+          aria-label="Open Game Guide Book Admin"
+          title="Open Game Guide Book Admin (Dev Only)"
         >
-          <Sliders size={13} />
-          <span>[CMS_DASHBOARD]</span>
+          <span>📖</span>
+          <span>[GAME_GUIDE_BOOK]</span>
         </button>
       )}
 
-      {/* DataV Pixel HUD Admin Dashboard Overlay */}
+      {/* Game Guide Book Admin Dashboard Overlay (Image 2) */}
       {showAdminDashboard && (
         <AdminDashboard
           initialConfig={config}
