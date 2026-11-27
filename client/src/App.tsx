@@ -86,11 +86,7 @@ export default function App() {
   return (
     <div className="portfolio-app">
       {/* Top Navigation */}
-      <Navbar
-        name={config.name}
-        available={config.status.available}
-        availabilityText={config.status.text}
-      />
+      <Navbar name={config.name} />
 
       <main>
         {/* Hero Section with Signature Orbit Engine */}
@@ -138,15 +134,15 @@ export default function App() {
         <button
           className="hud-launcher-pill"
           onClick={() => setShowAdminDashboard(true)}
-          aria-label="Open Game Guide Book Admin"
-          title="Open Game Guide Book Admin (Dev Only)"
+          aria-label="Open Portfolio Studio CMS"
+          title="Open Portfolio Studio CMS (Ctrl+Shift+A)"
         >
-          <span>📖</span>
-          <span>[GAME_GUIDE_BOOK]</span>
+          <span className="hud-launcher-dot" aria-hidden="true" />
+          <span>[STUDIO // CMS]</span>
         </button>
       )}
 
-      {/* Game Guide Book Admin Dashboard Overlay (Image 2) */}
+      {/* Portfolio Studio Admin Dashboard Overlay */}
       {showAdminDashboard && (
         <AdminDashboard
           initialConfig={config}

@@ -1,19 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import StatusIndicator from '../common/StatusIndicator';
 import './Navbar.css';
 
 interface NavbarProps {
   name: string;
-  available: boolean;
-  availabilityText: string;
 }
 
-export default function Navbar({
-  name,
-  available,
-  availabilityText,
-}: NavbarProps) {
+export default function Navbar({ name }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -73,16 +66,8 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Far Right Status & Action */}
+        {/* Far Right Action */}
         <div className="navbar-right">
-          <div className="navbar-status-wrap">
-            <StatusIndicator
-              available={available}
-              label={availabilityText}
-              className="navbar-status"
-            />
-          </div>
-
           <a href="#contact" className="navbar-cta-link">
             <span>Inquire</span>
             <ArrowUpRight size={13} />
@@ -116,9 +101,6 @@ export default function Navbar({
               </a>
             ))}
           </nav>
-          <div className="navbar-mobile-footer">
-            <StatusIndicator available={available} label={availabilityText} />
-          </div>
         </div>
       )}
     </header>

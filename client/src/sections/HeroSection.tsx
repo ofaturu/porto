@@ -1,7 +1,6 @@
 import { Project, PortfolioConfig } from '../types';
 import OrbitEngine from '../components/orbit/OrbitEngine';
 import Button from '../components/common/Button';
-import StatusIndicator from '../components/common/StatusIndicator';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import './HeroSection.css';
 
@@ -16,15 +15,14 @@ export default function HeroSection({
   projects,
   onSelectProject,
 }: HeroSectionProps) {
-  const { hero, name, role, status } = config;
+  const { hero, name, role } = config;
 
   return (
     <section className="hero-section" id="hero">
       <div className="site-container hero-container">
-        {/* Top Eyebrow & Status */}
+        {/* Top Eyebrow */}
         <div className="hero-topbar">
           <span className="hero-eyebrow label-caps">{hero.eyebrow}</span>
-          <StatusIndicator available={status.available} label={status.text} />
         </div>
 
         {/* Editorial Headline */}
