@@ -1,4 +1,4 @@
-# Ofaturu — Editorial Developer Portfolio & Studio CMS
+# Ofaturu Editorial Developer Portfolio & Studio CMS
 
 ![React](https://img.shields.io/badge/React-18-161616?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-161616?style=flat-square&logo=typescript&logoColor=white)
