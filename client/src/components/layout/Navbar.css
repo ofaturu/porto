@@ -4,9 +4,19 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1.25rem 0;
+  padding: 1.15rem 0;
   transition: all var(--transition-fast);
   background-color: transparent;
+}
+
+.navbar-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--text-primary);
+  transition: width 0.08s linear;
+  pointer-events: none;
 }
 
 .site-header--scrolled {
@@ -83,11 +93,28 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
-.navbar-status-wrap {
-  display: block;
+.navbar-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.38rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--text-secondary);
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.navbar-cmd-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: #ffffff;
 }
 
 .navbar-cta-link {

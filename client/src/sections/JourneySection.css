@@ -14,8 +14,8 @@
 .journey-item {
   display: grid;
   grid-template-columns: 200px 1fr;
-  gap: 3rem;
-  padding: 2.5rem 0;
+  gap: 2.5rem;
+  padding: 1.65rem 0;
   border-bottom: 1px solid var(--border-hairline);
   position: relative;
 }

@@ -1,15 +1,19 @@
-import { ArrowUp } from 'lucide-react';
-import { SocialLinks } from '../../types';
+import { ArrowUp, FileText } from 'lucide-react';
 import './Footer.css';
 
 interface FooterProps {
   name: string;
   role: string;
   location: string;
-  social: SocialLinks;
+  onOpenResume: () => void;
 }
 
-export default function Footer({ name, role, location, social }: FooterProps) {
+export default function Footer({
+  name,
+  role,
+  location,
+  onOpenResume,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -18,56 +22,34 @@ export default function Footer({ name, role, location, social }: FooterProps) {
 
   return (
     <footer className="site-footer">
-      <div className="site-container">
-        {/* Top Info Bar */}
-        <div className="footer-top">
-          <div className="footer-identity">
-            <span className="footer-name font-serif">{name}</span>
-            <span className="footer-role">{role}</span>
-          </div>
+      <div className="site-container footer-compact">
+        <div className="footer-copy font-mono">
+          <span>© {currentYear} {name}</span>
+          <span className="footer-sep">/</span>
+          <span>{role}</span>
+          <span className="footer-sep">/</span>
+          <span>{location}</span>
+        </div>
 
-          <div className="footer-meta">
-            <span className="label-caps">LOCATION</span>
-            <span className="font-mono footer-location">{location}</span>
-          </div>
+        <div className="footer-actions">
+          <button
+            type="button"
+            className="footer-action-btn"
+            onClick={onOpenResume}
+          >
+            <FileText size={13} />
+            <span>Quick Resume</span>
+          </button>
 
           <button
-            className="footer-back-to-top"
+            type="button"
+            className="footer-action-btn"
             onClick={scrollToTop}
             aria-label="Back to top of page"
           >
             <span>Back to top</span>
-            <ArrowUp size={14} />
+            <ArrowUp size={13} />
           </button>
-        </div>
-
-        <div className="footer-divider" />
-
-        {/* Bottom Credits & Links */}
-        <div className="footer-bottom">
-          <div className="footer-copy font-mono">
-            <span>© {currentYear} {name}. All rights reserved.</span>
-            <span className="footer-sep">/</span>
-            <span>Minimalist Editorial Edition</span>
-          </div>
-
-          <div className="footer-links">
-            {social.github && (
-              <a href={social.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            )}
-            {social.linkedin && (
-              <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            )}
-            {social.email && (
-              <a href={social.email}>
-                Email
-              </a>
-            )}
-          </div>
         </div>
       </div>
     </footer>

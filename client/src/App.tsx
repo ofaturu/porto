@@ -6,17 +6,20 @@ import Navbar from './components/layout/Navbar';
 import HeroSection from './sections/HeroSection';
 import WorksSection from './sections/WorksSection';
 import AboutSection from './sections/AboutSection';
-import ExpertiseSection from './sections/ExpertiseSection';
 import JourneySection from './sections/JourneySection';
 import ContactSection from './sections/ContactSection';
 import Footer from './components/layout/Footer';
 import ProjectModal from './components/common/ProjectModal';
+import CommandPalette from './components/common/CommandPalette';
+import ResumeModal from './components/common/ResumeModal';
 import AdminDashboard from './components/admin/AdminDashboard';
 
 export default function App() {
   const [config, setConfig] = useState<PortfolioConfig>(defaultPortfolioConfig);
   const [projects, setProjects] = useState<Project[]>(defaultProjectsData);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [showResumeModal, setShowResumeModal] = useState(false);
   const [showAdminDashboard, setShowAdminDashboard] = useState(false);
 
   const isDev = import.meta.env.DEV;
@@ -33,11 +36,14 @@ export default function App() {
       setShowAdminDashboard(true);
     }
 
-    // Secret shortcut: Ctrl + Shift + A (or Cmd + Shift + A) to toggle CMS
+    // Shortcuts: Ctrl+Shift+A (Admin CMS) and Ctrl/Cmd+K (Command Palette)
     const handleKeyShortcut = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
         setShowAdminDashboard((prev) => !prev);
+      } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setShowCommandPalette((prev) => !prev);
       }
     };
 
@@ -86,27 +92,31 @@ export default function App() {
   return (
     <div className="portfolio-app">
       {/* Top Navigation */}
-      <Navbar name={config.name} />
+      <Navbar
+        name={config.name}
+        onOpenCommandPalette={() => setShowCommandPalette(true)}
+      />
 
       <main>
-        {/* Hero Section with Signature Orbit Engine */}
+        {/* Hero Section with Interactive Split Stage */}
         <HeroSection
           config={config}
           projects={projects}
           onSelectProject={(project) => setSelectedProject(project)}
         />
 
-        {/* Selected Works Section */}
+        {/* Selected Works Section (Visual Grid + Tech/Category Filter) */}
         <WorksSection
           projects={projects}
           onSelectProject={(project) => setSelectedProject(project)}
         />
 
-        {/* About & Craft Philosophy */}
-        <AboutSection about={config.about} role={config.role} />
-
-        {/* Technical Expertise & Toolchain */}
-        <ExpertiseSection skills={config.skills} />
+        {/* Consolidated About & Technical Expertise Section */}
+        <AboutSection
+          about={config.about}
+          skills={config.skills}
+          onOpenResume={() => setShowResumeModal(true)}
+        />
 
         {/* Chronological Journey */}
         <JourneySection journey={config.journey} />
@@ -115,18 +125,36 @@ export default function App() {
         <ContactSection contact={config.contact} />
       </main>
 
-      {/* Footer */}
+      {/* Compact Non-Repetitive Footer */}
       <Footer
         name={config.name}
         role={config.role}
         location={config.location}
-        social={config.contact.social}
+        onOpenResume={() => setShowResumeModal(true)}
       />
 
-      {/* Case Study Deep-Dive Modal */}
+      {/* Wide Case Study Deep-Dive Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      {/* Quick Command Palette (Ctrl+K / Cmd+K) */}
+      <CommandPalette
+        isOpen={showCommandPalette}
+        onClose={() => setShowCommandPalette(false)}
+        config={config}
+        projects={projects}
+        onSelectProject={(project) => setSelectedProject(project)}
+        onOpenResume={() => setShowResumeModal(true)}
+      />
+
+      {/* Printable Quick Resume Modal */}
+      <ResumeModal
+        isOpen={showResumeModal}
+        onClose={() => setShowResumeModal(false)}
+        config={config}
+        projects={projects}
       />
 
       {/* Floating Launcher Button to Open Visual Admin Dashboard (Only visible in Local Development) */}

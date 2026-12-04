@@ -1,19 +1,27 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Command } from 'lucide-react';
 import './Navbar.css';
 
 interface NavbarProps {
   name: string;
+  onOpenCommandPalette: () => void;
 }
 
-export default function Navbar({ name }: NavbarProps) {
+export default function Navbar({ name, onOpenCommandPalette }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setScrollProgress(Math.min(100, (window.scrollY / docHeight) * 100));
+      }
 
       const sections = ['hero', 'works', 'about', 'expertise', 'journey', 'contact'];
       const scrollPos = window.scrollY + 200;
@@ -45,6 +53,13 @@ export default function Navbar({ name }: NavbarProps) {
 
   return (
     <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
+      {/* Subtle Top Reading Progress Bar */}
+      <div
+        className="navbar-progress"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       <div className="site-container navbar-container">
         {/* Wordmark */}
         <a href="#hero" className="navbar-brand">
@@ -66,8 +81,19 @@ export default function Navbar({ name }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Far Right Action */}
+        {/* Far Right Actions */}
         <div className="navbar-right">
+          <button
+            type="button"
+            className="navbar-cmd-btn font-mono"
+            onClick={onOpenCommandPalette}
+            title="Quick Jump & Actions (Ctrl+K)"
+            aria-label="Open Quick Command Palette"
+          >
+            <Command size={12} />
+            <span>K</span>
+          </button>
+
           <a href="#contact" className="navbar-cta-link">
             <span>Inquire</span>
             <ArrowUpRight size={13} />

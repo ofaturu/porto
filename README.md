@@ -1,196 +1,172 @@
-# Developer Portfolio
+# Ofaturu — Editorial Developer Portfolio & Studio CMS
 
-An art-directed, editorial developer portfolio featuring a signature mathematically-governed orbital project showcase engine around a central monochrome portrait.
+![React](https://img.shields.io/badge/React-18-161616?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-161616?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5.4-161616?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4.21-161616?style=flat-square&logo=express&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-5e6b52?style=flat-square)
 
-Built with **React**, **TypeScript**, **Vite**, **Framer Motion**, and **Express.js**, designed around restraint, negative space, responsive editorial typography, and high-performance frontend engineering.
+An art-directed, minimalist developer portfolio paired with a built-in **Portfolio Studio CMS** for local content and asset authoring.
 
----
-
-## Visual & Editorial Direction
-
-- **Warm Monochromatic Palette**: Off-white background (`#F5F4F0`), near-black typography (`#161616`), muted text (`#6E6E6E`), and restrained architectural lines.
-- **Editorial Typography**: Pairing serif headline display (`Instrument Serif`) with clean sans-serif interface type (`Plus Jakarta Sans`) using fluid `clamp()` sizing.
-- **Orbital Showcase Engine**: Mathematically controlled ellipse trajectory $(x = r_x \cos\theta, y = r_y \sin\theta)$ with dynamic depth perspective, interactive hover slow-down/elevation, accessibility pause control, and automatic responsive collapse for mobile viewports.
-- **Anti-Slop Craftsmanship**: Zero generic SaaS gradients, zero decorative meaningless progress bars (no "React 90%"), zero fake metrics, zero AI boilerplate copy.
+Built with **React 18**, **TypeScript**, **Vite**, and **Express.js**, focused on typographic clarity, zero-clutter layout, and responsive full-stack engineering.
 
 ---
 
-## Architecture Overview
+## Key Features
 
-```
+### Public Portfolio Experience
+- **Split Editorial Hero & Interactive Stage (`HeroShowcase`)**: Pairs a monochrome profile dossier (`PORTRAIT // ARCHIVE`) with an interactive featured project stage—zero overlap between portrait, project cards, and headline.
+- **Smooth Fade-Type Headline**: Sequential per-character editorial reveal with natural pacing and `prefers-reduced-motion` support.
+- **Selected Works with Visual Catalog & Instant Filter**: Filter projects by category or search by technology/title, keeping project imagery front and center.
+- **Wide Two-Column Case Study Modal**: Landscape split layout (`1080px`) displaying project media alongside full specifications, tech stack, and links without vertical scroll on desktop.
+- **Unified Profile & Technical Stack**: Consolidated `About & Technical Expertise` section pairing engineering philosophy with categorized toolchains.
+- **Command Palette (`Ctrl + K` / `⌘K`)**: Instant keyboard navigation across sections, projects, quick email copy, and resume preview.
+- **Quick Resume / Print-to-PDF Modal**: One-click 1-page CV synced directly with portfolio configuration and styled for clean browser printing.
+- **1-Click Copy Email & Validated Inquiry Form**: Copy email immediately or dispatch validated inquiries via `/api/contact`.
+
+### Built-in Local Studio CMS (`[STUDIO // CMS]`)
+- **Swiss Spec-Sheet Aesthetic**: High-contrast monochrome workbench with numbered edit blocks, bold input typography, and active field focus highlighting.
+- **Side-by-Side Sticky Live Preview**: Edit blocks on the left while watching a real-time preview of cards, wide modals, hero copy, timeline, and contact channels pinned on the right.
+- **Zero-Scroll Project Switcher**: Switch between projects from a top pill bar and edit immediately without scrolling past cards.
+- **Direct Image Uploads**: Drag-and-drop or browse portrait and project images directly into `client/public/uploads/` via `/api/upload`.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, Lucide Icons, Custom CSS Design System |
+| **Backend** | Node.js, Express 4, TypeScript (`tsx` in dev), CORS, `dotenv` |
+| **Storage (Local CMS)** | JSON persistence (`server/data/config.json`, `server/data/projects.json`) + local image uploads (`client/public/uploads/`) |
+
+---
+
+## Project Structure
+
+```text
 porto/
-├── client/                     # Frontend Application (React + Vite + TypeScript)
+├── client/                         # Frontend (React + Vite + TypeScript)
 │   ├── public/
-│   │   └── images/projects/    # Architectural vector project thumbnails
+│   │   ├── images/projects/        # Default vector project thumbnails
+│   │   └── uploads/                # Uploaded portrait & project assets
 │   ├── src/
-│   │   ├── assets/images/      # Central portrait assets (profile.png)
+│   │   ├── assets/images/          # Fallback portrait assets
 │   │   ├── components/
-│   │   │   ├── common/         # Button, Badge, StatusIndicator, SectionHeading, ProjectModal
-│   │   │   ├── layout/         # Navbar, Footer
-│   │   │   └── orbit/          # OrbitEngine, OrbitCard, CentralPortrait
-│   │   ├── data/
-│   │   │   ├── portfolioConfig.ts # Central identity, copy, skills, journey, contacts
-│   │   │   └── projects.ts        # Central project registry with orbit parameters
-│   │   ├── sections/           # HeroSection, WorksSection, AboutSection, ExpertiseSection, JourneySection, ContactSection
-│   │   ├── styles/             # design-system.css, global.css
-│   │   ├── types/              # Project, PortfolioConfig, OrbitConfig
-│   │   ├── App.tsx             # Root application orchestrator
-│   │   └── main.tsx            # DOM root
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── vite.config.ts          # Vite proxy to Express API (/api -> :3000)
+│   │   │   ├── admin/              # Portfolio Studio CMS (AdminDashboard)
+│   │   │   ├── common/             # Button, Badge, SectionHeading, ProjectModal, CommandPalette, ResumeModal
+│   │   │   ├── hero/               # HeroShowcase (Dossier + Interactive Stage)
+│   │   │   └── layout/             # Navbar (with scroll progress & ⌘K), Footer
+│   │   ├── data/                   # Bundled fallback config & projects
+│   │   ├── sections/               # HeroSection, WorksSection, AboutSection, JourneySection, ContactSection
+│   │   ├── styles/                 # design-system.css, global.css
+│   │   ├── types/                  # PortfolioConfig, Project, SocialLinks
+│   │   └── App.tsx                 # Root orchestrator & keyboard shortcuts
+│   └── vite.config.ts              # Proxies /api requests to Express (:3000)
 │
-├── server/                     # Backend API (Node.js + Express + TypeScript)
+├── server/                         # Backend API (Express + TypeScript)
+│   ├── data/
+│   │   ├── config.json             # Live portfolio configuration
+│   │   └── projects.json           # Live projects registry
 │   ├── src/
-│   │   ├── controllers/        # projectsController, contactController
-│   │   ├── data/               # serverProjects data store
-│   │   ├── middleware/         # logger, errorHandler
-│   │   ├── routes/             # healthRoutes, projectsRoutes, contactRoutes
-│   │   ├── app.ts              # Express configuration, CORS, JSON parser
-│   │   └── server.ts           # HTTP server listener
-│   ├── .env.example
-│   ├── package.json
-│   └── tsconfig.json
+│   │   ├── controllers/            # config, projects, upload, contact handlers
+│   │   ├── middleware/             # request logger & error handler
+│   │   ├── routes/                 # /api/health, /api/config, /api/projects, /api/upload, /api/contact
+│   │   ├── app.ts                  # Express app configuration
+│   │   └── server.ts               # Server entry point
+│   └── .env.example                # Environment template
 │
-├── package.json                # Root npm workspace configuration
-├── .gitignore
-├── README.md                   # Documentation
-└── project_status.md           # Engineering progress & phase tracking
+├── LICENSE                         # MIT License
+├── package.json                    # npm workspaces root
+└── README.md
 ```
 
 ---
 
-## Prerequisites
+## Getting Started
 
-- **Node.js**: v18.0.0 or higher (Tested on Node v24.22.0)
-- **npm**: v9.0.0 or higher (Tested on npm 11.6.2)
-
----
-
-## Quickstart & Local Development
+### Prerequisites
+- **Node.js** `>= 18.0.0`
+- **npm** `>= 9.0.0`
 
 ### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Environment Configuration
-The server includes a pre-configured `.env` and `.env.example`:
+### 2. Configure Environment (Optional for Defaults)
+Copy `server/.env.example` to `server/.env` if not already present:
 ```env
 PORT=3000
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173
 ```
 
-### 3. Start Both Frontend & Backend Concurrently
-From the workspace root:
+### 3. Run in Development
+Start both the Express API (`:3000`) and Vite dev server (`:5173`) concurrently:
 ```bash
 npm run dev
 ```
 
-This concurrently launches:
-- **Client (Vite Dev Server)**: [http://localhost:5173](http://localhost:5173)
-- **DataV Visual CMS Dashboard**: Click `[CMS_DASHBOARD]` at bottom-left of site, or open [http://localhost:5173/?admin=true](http://localhost:5173/?admin=true)
-- **Server (Express API)**: [http://localhost:3000](http://localhost:3000)
-
-Alternatively, run them in separate terminals:
+Or run each workspace separately:
 ```bash
-# Terminal 1: Backend
-npm run dev:server
-
-# Terminal 2: Frontend
-npm run dev:client
+npm run dev:server   # Express API on http://localhost:3000
+npm run dev:client   # Vite client on http://localhost:5173
 ```
 
 ### 4. Build for Production
-To typecheck and compile both backend and frontend:
+Type-check and compile both `server` and `client`:
 ```bash
 npm run build
 ```
 
 ---
 
-## API Endpoints
+## Using the Local Studio CMS
 
-| Method | Endpoint | Description | Status Codes |
-|---|---|---|---|
-| `GET` | `/api/health` | Service health status, uptime, and timestamp | `200` |
-| `GET` | `/api/projects` | Retrieves complete list of portfolio projects | `200` |
-| `GET` | `/api/projects/:id` | Retrieves a single project case study by ID | `200`, `404` |
-| `POST` | `/api/contact` | Validates and logs message inquiry submissions | `200`, `400` |
+In development mode (`npm run dev`), open the visual CMS using any of these methods:
+- Click the **`[STUDIO // CMS]`** button at the bottom-right corner of the page
+- Press **`Ctrl + Shift + A`** (or **`Cmd + Shift + A`** on macOS)
+- Visit `http://localhost:5173/?admin=true` or `http://localhost:5173/#admin`
 
-### Contact Endpoint Payload
-```json
-{
-  "name": "Elena Rostova",
-  "email": "elena@studio.design",
-  "subject": "Full-Stack Project Collaboration",
-  "message": "We would like to consult on architecture for an interactive simulation platform."
-}
-```
-
-*Note: In local development, the endpoint validates format, email RFC pattern, and message bounds (10–3000 chars) and records the submission to server logs. Direct automated SMTP dispatch is intentionally disabled in local mode; visitors can also reach out directly via the configured email link.*
+All changes saved via **SAVE & DEPLOY** persist to `server/data/config.json`, `server/data/projects.json`, and `client/public/uploads/`.
 
 ---
 
-## How to Customize & Replace Assets
+## API Reference
 
-### 1. Replacing Your Portrait Image
-1. Prepare your photo (grayscale or subtle monochrome recommended, natural proportions, clean crop).
-2. Save it as `profile.png` inside:
-   ```
-   client/src/assets/images/profile.png
-   ```
-3. If no image is provided, `CentralPortrait.tsx` automatically falls back to the clean architectural placeholder `profile-placeholder.svg`.
-
-### 2. Adding or Modifying Portfolio Projects
-Open `client/src/data/projects.ts` (and mirror in `server/src/data/projectsData.ts`). Add a new object adhering to the `Project` interface:
-```typescript
-{
-  id: 'project-custom',
-  title: 'Your Project Name',
-  tagline: 'Concise, intentional one-line summary',
-  description: 'Detailed description explaining the technical architecture, challenges, and results.',
-  category: 'Web App', // 'Web App' | 'Engineering' | 'Game Dev' | 'Creative Coding' | 'UI/UX'
-  year: '2025',
-  technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-  image: '/images/projects/your-thumbnail.svg', // or .png / .webp
-  featured: true,
-  liveUrl: 'https://your-demo.com',
-  githubUrl: 'https://github.com/your-username/repo',
-  metrics: 'Sub-20ms P99 latency', // optional real metric
-  orbit: { // optional: configure if this project should orbit in the Hero
-    initialAngle: 1.2,
-    radiusX: 400,
-    radiusY: 250,
-    speed: 0.07,
-    cardWidth: 250,
-    depth: 1.0,
-  },
-}
-```
-
-### 3. Adding Project Screenshots & Thumbnails
-Place images in:
-```
-client/public/images/projects/
-```
-Reference them in `projects.ts` using the relative web path (e.g. `/images/projects/your-image.png`).
-
-### 4. Customizing Personal Copy, Journey, & Social Profiles
-Open `client/src/data/portfolioConfig.ts`:
-- Update `name`, `role`, `location`, and availability status.
-- Edit `hero.headlinePart1`, `hero.headlinePart2`, and `hero.description`.
-- Customize `about.headline`, paragraphs, and core values.
-- Update `skills` categories and list items.
-- Update `journey` chronological milestones.
-- Update `contact.email` and social profile links (GitHub, LinkedIn, Twitter).
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Service health, uptime, and timestamp |
+| `GET` | `/api/config` | Read live portfolio configuration |
+| `PUT` | `/api/config` | Persist updated configuration to disk |
+| `GET` | `/api/projects` | List all portfolio projects |
+| `GET` | `/api/projects/:id` | Retrieve a single project by ID |
+| `POST` | `/api/projects` | Create a new project entry |
+| `PUT` | `/api/projects/:id` | Update an existing project |
+| `DELETE` | `/api/projects/:id` | Delete a project entry |
+| `POST` | `/api/upload` | Upload base64 image asset to `client/public/uploads/` |
+| `POST` | `/api/contact` | Validate and log contact inquiry submissions |
 
 ---
 
-## Accessibility & Performance Features
+## Keyboard Shortcuts
 
-- **Keyboard Accessible**: All orbiting cards, filter pills, case study cards, and navigation elements support full `Tab`, `Enter`, and `Space` keyboard navigation with clear focus outlines.
-- **`prefers-reduced-motion` Respect**: Automatically disables continuous orbital rotation for users with vestibular sensitivities, placing cards in an aesthetically balanced static constellation.
-- **Manual Orbit Control**: Includes an accessible Pause/Resume button in the Hero section.
-- **Responsive Layout**: Fluid breakpoints spanning 1920px, 1440px, 1024px, 768px, and 390px. On mobile (<768px), orbital motion smoothly collapses into an accessible touch-friendly preview reel preventing text overlap and horizontal overflow.
+- **`Ctrl + K`** / **`⌘K`**: Open Quick Command Palette
+- **`Ctrl + Shift + A`** / **`⌘ + Shift + A`**: Toggle Portfolio Studio CMS
+- **`Esc`**: Close active modal, palette, or CMS overlay
+
+---
+
+## Security & Public Deployment Notes
+
+- The **`[STUDIO // CMS]`** launcher button is only rendered in development mode (`import.meta.env.DEV`).
+- The Express write endpoints (`PUT /api/config`, `POST/PUT/DELETE /api/projects`, `POST /api/upload`) are built for **local authoring** and do not enforce authentication.
+  - **Recommended for public hosting:** Deploy `client/dist` as a static site (e.g., Vercel, Netlify, Cloudflare Pages) after syncing your local data into `client/src/data/`, **or** add authentication middleware before exposing the Express CMS endpoints on a public server.
+- Never commit `.env` files (already excluded in `.gitignore`).
+
+---
+
+## License
+
+Licensed under the [MIT License](./LICENSE).

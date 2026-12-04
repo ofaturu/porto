@@ -9,6 +9,8 @@ import {
   RefreshCw,
   X,
   ArrowUpRight,
+  ExternalLink,
+  Copy,
 } from 'lucide-react';
 import './AdminDashboard.css';
 
@@ -24,7 +26,6 @@ export type SectionId =
   | 'hero'
   | 'projects'
   | 'about'
-  | 'skills'
   | 'journey'
   | 'contact';
 
@@ -36,13 +37,12 @@ interface SectionMeta {
 }
 
 const SECTIONS: SectionMeta[] = [
-  { id: 'identity', code: 'MOD-01', label: 'IDENTITY', summary: 'Profile & Portrait Spec' },
-  { id: 'hero', code: 'MOD-02', label: 'HERO', summary: 'Headline & CTA Matrix' },
-  { id: 'projects', code: 'MOD-03', label: 'PROJECTS', summary: 'Artifact Catalog & Assets' },
-  { id: 'about', code: 'MOD-04', label: 'ABOUT', summary: 'Editorial Manifesto' },
-  { id: 'skills', code: 'MOD-05', label: 'SKILLS', summary: 'Toolchain Domains' },
-  { id: 'journey', code: 'MOD-06', label: 'JOURNEY', summary: 'Chronological Log' },
-  { id: 'contact', code: 'MOD-07', label: 'CONTACT', summary: 'Transmission Channels' },
+  { id: 'identity', code: 'MOD-01', label: 'IDENTITY', summary: 'Dossier & Portrait' },
+  { id: 'hero', code: 'MOD-02', label: 'HERO', summary: 'Headline & CTAs' },
+  { id: 'projects', code: 'MOD-03', label: 'PROJECTS', summary: 'Works & Wide Modal' },
+  { id: 'about', code: 'MOD-04', label: 'ABOUT & STACK', summary: 'Bio, Values & Skills' },
+  { id: 'journey', code: 'MOD-05', label: 'JOURNEY', summary: 'Timeline Milestones' },
+  { id: 'contact', code: 'MOD-06', label: 'CONTACT', summary: 'Email & Social Links' },
 ];
 
 export default function AdminDashboard({
@@ -53,10 +53,12 @@ export default function AdminDashboard({
 }: AdminDashboardProps) {
   const [config, setConfig] = useState<PortfolioConfig>(initialConfig);
   const [projects, setProjects] = useState<Project[]>(initialProjects);
-  const [activeSection, setActiveSection] = useState<SectionId>('identity');
+  const [activeSection, setActiveSection] = useState<SectionId>('projects');
   const [selectedProjectId, setSelectedProjectId] = useState<string>(
     initialProjects[0]?.id || ''
   );
+  const [projectPreviewMode, setProjectPreviewMode] = useState<'card' | 'modal'>('card');
+  const [focusedField, setFocusedField] = useState<string | null>(null);
 
   // Persistence & upload state
   const [isSaving, setIsSaving] = useState(false);
@@ -82,7 +84,6 @@ export default function AdminDashboard({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
-  // Upload image to backend /api/upload
   const handleImageFileUpload = (file: File) => {
     if (!file.type.startsWith('image/')) {
       alert('Please upload an image file (PNG, JPG, SVG, WebP)');
@@ -137,7 +138,6 @@ export default function AdminDashboard({
     }
   };
 
-  // Save all changes to disk via backend
   const handleDeployChanges = async () => {
     setIsSaving(true);
     setSaveStatus('SYNCING // WRITING SPEC TO DISK...');
@@ -180,7 +180,6 @@ export default function AdminDashboard({
     }
   };
 
-  // Project management
   const selectedProject =
     projects.find((p) => p.id === selectedProjectId) || projects[0];
 
@@ -225,58 +224,66 @@ export default function AdminDashboard({
   const activeSectionMeta =
     SECTIONS.find((s) => s.id === activeSection) || SECTIONS[0];
 
+  const isHighlighted = (key: string) => focusedField === key;
+
   // ==========================================
-  // SECTION RENDERERS (SPEC-CARD GRID)
+  // LEFT PANE: CLEAR BOLD EDIT BLOCKS
   // ==========================================
-  const renderSectionContent = () => {
+  const renderEditorPane = () => {
     switch (activeSection) {
       case 'identity':
         return (
-          <div className="spec-grid">
-            {/* ID-01: Live Profile Preview Card */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">ID-01</span>
-                <span className="spec-tag">PREVIEW</span>
+          <div className="cms-blocks-stack">
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('id-') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 1 // IDENTITAS DOSSIER</span>
+                <span className="cms-block-badge">HERO KIRI &amp; FOOTER</span>
               </header>
-              <div className="spec-card__canvas spec-dot-grid">
-                <div className="identity-preview-row">
-                  <div className="identity-avatar-box">
-                    <img
-                      src={config.profileImage || '/src/assets/images/profile.png'}
-                      alt={config.name}
-                      className="identity-avatar-img"
-                    />
-                  </div>
-                  <div className="identity-meta">
-                    <div className="identity-meta-row">
-                      <span className="meta-k">NAME</span>
-                      <span className="meta-v meta-v--strong">{config.name}</span>
-                    </div>
-                    <div className="identity-meta-row">
-                      <span className="meta-k">ROLE</span>
-                      <span className="meta-v">{config.role}</span>
-                    </div>
-                    <div className="identity-meta-row">
-                      <span className="meta-k">LOC</span>
-                      <span className="meta-v">{config.location}</span>
-                    </div>
-                  </div>
+              <div className="cms-block-body">
+                <div className="cms-field">
+                  <label className="cms-label">NAMA DEVELOPER</label>
+                  <input
+                    type="text"
+                    className="cms-input cms-input--bold"
+                    value={config.name}
+                    onFocus={() => setFocusedField('id-name')}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => setConfig({ ...config, name: e.target.value })}
+                  />
                 </div>
-                <span className="spec-badge">PROFILE</span>
+                <div className="cms-field">
+                  <label className="cms-label">ROLE / PROFESI UTAMA</label>
+                  <input
+                    type="text"
+                    className="cms-input cms-input--bold"
+                    value={config.role}
+                    onFocus={() => setFocusedField('id-role')}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => setConfig({ ...config, role: e.target.value })}
+                  />
+                </div>
+                <div className="cms-field">
+                  <label className="cms-label">LOKASI</label>
+                  <input
+                    type="text"
+                    className="cms-input cms-input--bold"
+                    value={config.location}
+                    onFocus={() => setFocusedField('id-loc')}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) => setConfig({ ...config, location: e.target.value })}
+                  />
+                </div>
               </div>
-              <div className="spec-card__subhead">
-                <span>SOURCE</span>
-                <span>CONFIG</span>
-              </div>
-              <div className="spec-card__code">
-                {`<Profile name="${config.name}" location="${config.location}" />`}
-              </div>
-            </article>
+            </section>
 
-            {/* ID-02: Portrait Upload Card */}
-            <article
-              className={`spec-card ${dragOverDropzone ? 'spec-card--dragover' : ''}`}
+            <section
+              className={`cms-edit-block ${
+                dragOverDropzone ? 'cms-edit-block--drag' : ''
+              }`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDragOverDropzone(true);
@@ -290,18 +297,19 @@ export default function AdminDashboard({
                 }
               }}
             >
-              <header className="spec-card__head">
-                <span className="spec-id">ID-02</span>
-                <span className="spec-tag">PORTRAIT ASSET</span>
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 2 // FOTO PORTRAIT</span>
+                <span className="cms-block-badge">PORTRAIT // ARCHIVE</span>
               </header>
-              <div className="spec-card__canvas spec-dot-grid spec-dropzone-canvas">
-                <div className="dropzone-center">
-                  <p className="dropzone-copy">
-                    DROP PNG, JPG OR WEBP HERE, OR BROWSE LOCAL DISK
-                  </p>
+              <div className="cms-block-body">
+                <div className="cms-upload-box">
+                  <div className="cms-upload-meta">
+                    <strong>Ganti Foto Profil</strong>
+                    <span>{config.profileImage || '/src/assets/images/profile.png'}</span>
+                  </div>
                   <label className="spec-btn spec-btn--solid">
                     <Upload size={13} />
-                    <span>{uploading ? 'UPLOADING...' : 'SELECT FILE'}</span>
+                    <span>{uploading ? 'UPLOADING...' : 'PILIH FOTO'}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -310,207 +318,77 @@ export default function AdminDashboard({
                     />
                   </label>
                 </div>
-                <span className="spec-badge">AVATAR</span>
               </div>
-              <div className="spec-card__subhead">
-                <span>TARGET</span>
-                <span>IMAGE</span>
-              </div>
-              <div className="spec-card__code">
-                {config.profileImage || '/src/assets/images/profile.png'}
-              </div>
-            </article>
-
-            {/* ID-03: Name & Role Fields */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">ID-03</span>
-                <span className="spec-tag">CORE FIELDS</span>
-              </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">DEVELOPER NAME</label>
-                  <input
-                    type="text"
-                    className="spec-input"
-                    value={config.name}
-                    onChange={(e) => setConfig({ ...config, name: e.target.value })}
-                  />
-                </div>
-                <div className="spec-field">
-                  <label className="spec-label">PRIMARY ROLE</label>
-                  <input
-                    type="text"
-                    className="spec-input"
-                    value={config.role}
-                    onChange={(e) => setConfig({ ...config, role: e.target.value })}
-                  />
-                </div>
-              </div>
-              <div className="spec-card__subhead">
-                <span>BINDING</span>
-                <span>STRING</span>
-              </div>
-              <div className="spec-card__code">
-                config.name &amp; config.role
-              </div>
-            </article>
-
-            {/* ID-04: Location & Status Fields */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">ID-04</span>
-                <span className="spec-tag">LOCATION &amp; META</span>
-              </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">LOCATION / BASE</label>
-                  <input
-                    type="text"
-                    className="spec-input"
-                    value={config.location}
-                    onChange={(e) => setConfig({ ...config, location: e.target.value })}
-                  />
-                </div>
-                <div className="spec-field">
-                  <label className="spec-label">STATUS NOTE (INTERNAL CONFIG)</label>
-                  <input
-                    type="text"
-                    className="spec-input"
-                    value={config.status.text}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        status: { ...config.status, text: e.target.value },
-                      })
-                    }
-                  />
-                </div>
-              </div>
-              <div className="spec-card__subhead">
-                <span>BINDING</span>
-                <span>METADATA</span>
-              </div>
-              <div className="spec-card__code">
-                config.location &amp; config.status.text
-              </div>
-            </article>
+            </section>
           </div>
         );
 
       case 'hero':
         return (
-          <div className="spec-grid">
-            {/* HR-01: Live Hero Preview */}
-            <article className="spec-card spec-card--full">
-              <header className="spec-card__head">
-                <span className="spec-id">HR-01</span>
-                <span className="spec-tag">LIVE BANNER PREVIEW</span>
+          <div className="cms-blocks-stack">
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('hero-head') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 1 // JUDUL UTAMA (SMOOTH TYPING)</span>
+                <span className="cms-block-badge">HERO HEADLINE</span>
               </header>
-              <div className="spec-card__canvas spec-dot-grid hero-preview-canvas">
-                <div className="hero-preview-eyebrow">
-                  {config.hero.eyebrow || 'EYEBROW LABEL'}
-                </div>
-                <h2 className="hero-preview-title">
-                  {config.hero.headlinePart1}{' '}
-                  <span className="hero-preview-italic">
-                    {config.hero.headlinePart2}
-                  </span>
-                </h2>
-                <p className="hero-preview-desc">{config.hero.description}</p>
-                <div className="hero-preview-ctas">
-                  <span className="spec-btn spec-btn--solid spec-btn--static">
-                    {config.hero.ctaPrimary}
-                  </span>
-                  <span className="spec-btn spec-btn--static">
-                    {config.hero.ctaSecondary}
-                  </span>
-                </div>
-                <span className="spec-badge">HERO</span>
-              </div>
-              <div className="spec-card__subhead">
-                <span>SOURCE</span>
-                <span>JSX</span>
-              </div>
-              <div className="spec-card__code">
-                {`<HeroSection eyebrow="${config.hero.eyebrow}" cta="${config.hero.ctaPrimary}" />`}
-              </div>
-            </article>
-
-            {/* HR-02: Eyebrow & Headlines */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">HR-02</span>
-                <span className="spec-tag">HEADLINES</span>
-              </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">HERO EYEBROW TAG</label>
+              <div className="cms-block-body">
+                <div className="cms-field">
+                  <label className="cms-label">BARIS 1 (TEKS NORMAL)</label>
                   <input
                     type="text"
-                    className="spec-input"
-                    value={config.hero.eyebrow}
+                    className="cms-input cms-input--bold"
+                    value={config.hero.headlinePart1}
+                    onFocus={() => setFocusedField('hero-head1')}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) =>
                       setConfig({
                         ...config,
-                        hero: { ...config.hero, eyebrow: e.target.value },
+                        hero: { ...config.hero, headlinePart1: e.target.value },
                       })
                     }
                   />
                 </div>
-                <div className="spec-field-row">
-                  <div className="spec-field">
-                    <label className="spec-label">HEADLINE (PART 1)</label>
-                    <input
-                      type="text"
-                      className="spec-input"
-                      value={config.hero.headlinePart1}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          hero: { ...config.hero, headlinePart1: e.target.value },
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="spec-field">
-                    <label className="spec-label">ITALIC ACCENT (PART 2)</label>
-                    <input
-                      type="text"
-                      className="spec-input"
-                      value={config.hero.headlinePart2}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          hero: { ...config.hero, headlinePart2: e.target.value },
-                        })
-                      }
-                    />
-                  </div>
+                <div className="cms-field">
+                  <label className="cms-label">BARIS 2 (TEKS ITALIC)</label>
+                  <input
+                    type="text"
+                    className="cms-input cms-input--bold"
+                    value={config.hero.headlinePart2}
+                    onFocus={() => setFocusedField('hero-head2')}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        hero: { ...config.hero, headlinePart2: e.target.value },
+                      })
+                    }
+                  />
                 </div>
               </div>
-              <div className="spec-card__subhead">
-                <span>FIELD GROUP</span>
-                <span>TYPOGRAPHY</span>
-              </div>
-              <div className="spec-card__code">
-                config.hero.eyebrow / headlinePart1 / headlinePart2
-              </div>
-            </article>
+            </section>
 
-            {/* HR-03: Description & CTAs */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">HR-03</span>
-                <span className="spec-tag">COPY &amp; ACTIONS</span>
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('hero-copy') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 2 // DESKRIPSI &amp; TOMBOL CTA</span>
+                <span className="cms-block-badge">HERO FOOTER</span>
               </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">SUPPORTING DESCRIPTION</label>
+              <div className="cms-block-body">
+                <div className="cms-field">
+                  <label className="cms-label">DESKRIPSI SINGKAT</label>
                   <textarea
                     rows={3}
-                    className="spec-input spec-textarea"
+                    className="cms-input cms-textarea"
                     value={config.hero.description}
+                    onFocus={() => setFocusedField('hero-copy-desc')}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) =>
                       setConfig({
                         ...config,
@@ -519,13 +397,15 @@ export default function AdminDashboard({
                     }
                   />
                 </div>
-                <div className="spec-field-row">
-                  <div className="spec-field">
-                    <label className="spec-label">PRIMARY CTA</label>
+                <div className="cms-field-row">
+                  <div className="cms-field">
+                    <label className="cms-label">TOMBOL UTAMA</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={config.hero.ctaPrimary}
+                      onFocus={() => setFocusedField('hero-copy-cta')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         setConfig({
                           ...config,
@@ -534,12 +414,14 @@ export default function AdminDashboard({
                       }
                     />
                   </div>
-                  <div className="spec-field">
-                    <label className="spec-label">SECONDARY CTA</label>
+                  <div className="cms-field">
+                    <label className="cms-label">TOMBOL SEKUNDER</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={config.hero.ctaSecondary}
+                      onFocus={() => setFocusedField('hero-copy-cta')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         setConfig({
                           ...config,
@@ -550,141 +432,89 @@ export default function AdminDashboard({
                   </div>
                 </div>
               </div>
-              <div className="spec-card__subhead">
-                <span>FIELD GROUP</span>
-                <span>ACTIONS</span>
-              </div>
-              <div className="spec-card__code">
-                config.hero.description / ctaPrimary / ctaSecondary
-              </div>
-            </article>
+            </section>
           </div>
         );
 
       case 'projects':
         return (
-          <div className="spec-projects-stack">
-            {/* Project Specimen Grid (mirrors RSP-01..RSP-06 from Photo 1) */}
-            <div className="spec-grid">
-              {projects.map((proj, idx) => {
-                const isSelected = selectedProject && proj.id === selectedProject.id;
-                const numStr = String(idx + 1).padStart(2, '0');
-                return (
-                  <article
-                    key={proj.id}
-                    className={`spec-card spec-card--selectable ${
-                      isSelected ? 'spec-card--selected' : ''
-                    }`}
-                    onClick={() => setSelectedProjectId(proj.id)}
-                  >
-                    <header className="spec-card__head">
-                      <span className="spec-id">PRJ-{numStr}</span>
-                      <span className="spec-tag">
-                        {isSelected ? 'ACTIVE // EDITING' : proj.year}
+          <div className="cms-blocks-stack">
+            {/* Compact Project Selector AT THE TOP — Zero Scroll! */}
+            <section className="cms-edit-block">
+              <header className="cms-block-head">
+                <span className="cms-block-title">
+                  PILIH PROJECT ({projects.length}) — KLIK UNTUK LANGSUNG EDIT
+                </span>
+                <button
+                  type="button"
+                  className="spec-btn spec-btn--mini spec-btn--solid"
+                  onClick={handleAddProject}
+                >
+                  <Plus size={12} />
+                  <span>BARU</span>
+                </button>
+              </header>
+              <div className="cms-project-pills">
+                {projects.map((p, idx) => {
+                  const isSel = selectedProject && p.id === selectedProject.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`cms-project-pill ${
+                        isSel ? 'cms-project-pill--active' : ''
+                      }`}
+                      onClick={() => setSelectedProjectId(p.id)}
+                    >
+                      <span className="cms-pill-num">
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
-                    </header>
-                    <div className="spec-card__canvas spec-dot-grid project-thumb-canvas">
-                      <img
-                        src={proj.image}
-                        alt={proj.title}
-                        className="project-specimen-img"
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = 'none';
-                        }}
-                      />
-                      <span className="spec-badge">
-                        {proj.title.toUpperCase()}
-                      </span>
-                    </div>
-                    <div className="spec-card__subhead">
-                      <span>{proj.category.toUpperCase()}</span>
-                      <span>{proj.featured ? 'FEATURED' : 'STANDARD'}</span>
-                    </div>
-                    <div className="spec-card__code">
-                      {`<Project id="${proj.id}" stack={[${proj.technologies
-                        .slice(0, 3)
-                        .map((t) => `"${t}"`)
-                        .join(', ')}]} />`}
-                    </div>
-                  </article>
-                );
-              })}
+                      <span className="cms-pill-name">{p.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
-              {/* Add New Project Card */}
-              <article
-                className="spec-card spec-card--add"
-                onClick={handleAddProject}
-              >
-                <header className="spec-card__head">
-                  <span className="spec-id">PRJ-NEW</span>
-                  <span className="spec-tag">CREATE</span>
-                </header>
-                <div className="spec-card__canvas spec-dot-grid add-project-canvas">
-                  <div className="add-project-inner">
-                    <Plus size={22} />
-                    <span>ADD NEW PROJECT</span>
-                  </div>
-                  <span className="spec-badge">+ NEW</span>
-                </div>
-                <div className="spec-card__subhead">
-                  <span>ACTION</span>
-                  <span>ARRAY.PUSH</span>
-                </div>
-                <div className="spec-card__code">
-                  Click to append a new project specification card
-                </div>
-              </article>
-            </div>
-
-            {/* Active Project Inspector / Editor */}
+            {/* Active Project Bold Edit Blocks immediately below */}
             {selectedProject && (
-              <article className="spec-card spec-card--full spec-card--inspector">
-                <header className="spec-card__head">
-                  <div className="inspector-head-left">
-                    <span className="spec-id">
-                      INSPECTOR // PRJ-
-                      {String(
-                        projects.findIndex((p) => p.id === selectedProject.id) + 1
-                      ).padStart(2, '0')}
-                    </span>
-                    <span className="spec-tag">{selectedProject.title.toUpperCase()}</span>
-                  </div>
-                  <div className="inspector-head-actions">
-                    <button
-                      type="button"
-                      className="spec-btn spec-btn--mini"
-                      onClick={handleAddProject}
-                    >
-                      <Plus size={12} />
-                      <span>NEW</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="spec-btn spec-btn--mini spec-btn--danger"
-                      onClick={() => handleDeleteProject(selectedProject.id)}
-                    >
-                      <Trash2 size={12} />
-                      <span>DELETE</span>
-                    </button>
-                  </div>
+              <section className="cms-edit-block cms-edit-block--active">
+                <header className="cms-block-head">
+                  <span className="cms-block-title">
+                    SEDANG MENGEDIT: <strong>{selectedProject.title.toUpperCase()}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    className="spec-btn spec-btn--mini spec-btn--danger"
+                    onClick={() => handleDeleteProject(selectedProject.id)}
+                  >
+                    <Trash2 size={12} />
+                    <span>HAPUS</span>
+                  </button>
                 </header>
 
-                <div className="spec-card__form">
-                  <div className="spec-field-row">
-                    <div className="spec-field">
-                      <label className="spec-label">PROJECT TITLE</label>
+                <div className="cms-block-body">
+                  <div className="cms-field-row">
+                    <div className="cms-field">
+                      <label className="cms-label">JUDUL PROJECT</label>
                       <input
                         type="text"
-                        className="spec-input"
+                        className="cms-input cms-input--bold"
                         value={selectedProject.title}
-                        onChange={(e) => updateSelectedProject('title', e.target.value)}
+                        onFocus={() => setFocusedField('proj-title')}
+                        onBlur={() => setFocusedField(null)}
+                        onChange={(e) =>
+                          updateSelectedProject('title', e.target.value)
+                        }
                       />
                     </div>
-                    <div className="spec-field">
-                      <label className="spec-label">CATEGORY / DOMAIN</label>
+                    <div className="cms-field">
+                      <label className="cms-label">KATEGORI</label>
                       <select
-                        className="spec-input spec-select"
+                        className="cms-input cms-input--bold"
                         value={selectedProject.category}
+                        onFocus={() => setFocusedField('proj-meta')}
+                        onBlur={() => setFocusedField(null)}
                         onChange={(e) =>
                           updateSelectedProject('category', e.target.value)
                         }
@@ -696,46 +526,58 @@ export default function AdminDashboard({
                         <option value="UI/UX">UI/UX</option>
                       </select>
                     </div>
-                    <div className="spec-field spec-field--narrow">
-                      <label className="spec-label">YEAR</label>
+                    <div className="cms-field cms-field--narrow">
+                      <label className="cms-label">TAHUN</label>
                       <input
                         type="text"
-                        className="spec-input"
+                        className="cms-input cms-input--bold"
                         value={selectedProject.year}
-                        onChange={(e) => updateSelectedProject('year', e.target.value)}
+                        onFocus={() => setFocusedField('proj-meta')}
+                        onBlur={() => setFocusedField(null)}
+                        onChange={(e) =>
+                          updateSelectedProject('year', e.target.value)
+                        }
                       />
                     </div>
                   </div>
 
-                  <div className="spec-field">
-                    <label className="spec-label">ONE-LINE TAGLINE</label>
+                  <div className="cms-field">
+                    <label className="cms-label">TAGLINE SINGKAT (TAMPIL DI KARTU DEPAN)</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={selectedProject.tagline}
-                      onChange={(e) => updateSelectedProject('tagline', e.target.value)}
+                      onFocus={() => setFocusedField('proj-tagline')}
+                      onBlur={() => setFocusedField(null)}
+                      onChange={(e) =>
+                        updateSelectedProject('tagline', e.target.value)
+                      }
                     />
                   </div>
 
-                  <div className="spec-field">
-                    <label className="spec-label">DETAILED DESCRIPTION</label>
+                  <div className="cms-field">
+                    <label className="cms-label">DESKRIPSI LENGKAP (TAMPIL DI MODAL MEMANJANG)</label>
                     <textarea
                       rows={3}
-                      className="spec-input spec-textarea"
+                      className="cms-input cms-textarea"
                       value={selectedProject.description}
+                      onFocus={() => setFocusedField('proj-desc')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         updateSelectedProject('description', e.target.value)
                       }
                     />
                   </div>
 
-                  <div className="spec-field-row">
-                    <div className="spec-field">
-                      <label className="spec-label">TECHNOLOGIES (COMMA-SEPARATED)</label>
+                  <div className="cms-field-row">
+                    <div className="cms-field">
+                      <label className="cms-label">TEKNOLOGI (PISAH DENGAN KOMA)</label>
                       <input
                         type="text"
-                        className="spec-input"
+                        className="cms-input cms-input--bold"
                         value={selectedProject.technologies.join(', ')}
+                        onFocus={() => setFocusedField('proj-tech')}
+                        onBlur={() => setFocusedField(null)}
                         onChange={(e) =>
                           updateSelectedProject(
                             'technologies',
@@ -747,29 +589,52 @@ export default function AdminDashboard({
                         }
                       />
                     </div>
-                    <div className="spec-field">
-                      <label className="spec-label">FEATURED STATUS</label>
-                      <button
-                        type="button"
-                        className={`spec-btn spec-btn--toggle ${
-                          selectedProject.featured ? 'spec-btn--solid' : ''
-                        }`}
-                        onClick={() =>
-                          updateSelectedProject('featured', !selectedProject.featured)
+                    <div className="cms-field">
+                      <label className="cms-label">METRICS / BADGE OPSIONAL</label>
+                      <input
+                        type="text"
+                        className="cms-input"
+                        placeholder="e.g. 60 FPS WebGL"
+                        value={selectedProject.metrics || ''}
+                        onFocus={() => setFocusedField('proj-title')}
+                        onBlur={() => setFocusedField(null)}
+                        onChange={(e) =>
+                          updateSelectedProject('metrics', e.target.value)
                         }
-                      >
-                        <span>
-                          {selectedProject.featured
-                            ? 'FEATURED // TRUE'
-                            : 'FEATURED // FALSE'}
-                        </span>
-                      </button>
+                      />
+                    </div>
+                  </div>
+
+                  <div className="cms-field-row">
+                    <div className="cms-field">
+                      <label className="cms-label">LIVE DEMO URL</label>
+                      <input
+                        type="text"
+                        className="cms-input"
+                        placeholder="https://..."
+                        value={selectedProject.liveUrl || ''}
+                        onChange={(e) =>
+                          updateSelectedProject('liveUrl', e.target.value)
+                        }
+                      />
+                    </div>
+                    <div className="cms-field">
+                      <label className="cms-label">GITHUB REPOSITORY URL</label>
+                      <input
+                        type="text"
+                        className="cms-input"
+                        placeholder="https://github.com/..."
+                        value={selectedProject.githubUrl || ''}
+                        onChange={(e) =>
+                          updateSelectedProject('githubUrl', e.target.value)
+                        }
+                      />
                     </div>
                   </div>
 
                   <div
-                    className={`spec-upload-strip ${
-                      dragOverDropzone ? 'spec-upload-strip--dragover' : ''
+                    className={`cms-upload-box ${
+                      dragOverDropzone ? 'cms-upload-box--drag' : ''
                     }`}
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -784,13 +649,13 @@ export default function AdminDashboard({
                       }
                     }}
                   >
-                    <div className="spec-upload-info">
-                      <span className="spec-label">PROJECT IMAGE ASSET</span>
-                      <span className="spec-upload-path">{selectedProject.image}</span>
+                    <div className="cms-upload-meta">
+                      <strong>Gambar Thumbnail Project</strong>
+                      <span>{selectedProject.image}</span>
                     </div>
                     <label className="spec-btn spec-btn--solid">
                       <Upload size={13} />
-                      <span>{uploading ? 'UPLOADING...' : 'UPLOAD IMAGE'}</span>
+                      <span>{uploading ? 'UPLOADING...' : 'UPLOAD GAMBAR'}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -800,55 +665,32 @@ export default function AdminDashboard({
                     </label>
                   </div>
                 </div>
-              </article>
+              </section>
             )}
           </div>
         );
 
       case 'about':
         return (
-          <div className="spec-grid">
-            {/* AB-01: Live Preview */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">AB-01</span>
-                <span className="spec-tag">MANIFESTO PREVIEW</span>
+          <div className="cms-blocks-stack">
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('about-') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 1 // FILOSOFI &amp; BIO SINGKAT</span>
+                <span className="cms-block-badge">KOLOM KIRI HALAMAN</span>
               </header>
-              <div className="spec-card__canvas spec-dot-grid about-preview-canvas">
-                <blockquote className="about-preview-quote">
-                  &ldquo;{config.about.headline}&rdquo;
-                </blockquote>
-                <div className="about-preview-paras">
-                  {config.about.paragraphs.map((p, idx) => (
-                    <p key={idx} className="about-preview-p">
-                      <span className="about-idx">[0{idx + 1}]</span> {p}
-                    </p>
-                  ))}
-                </div>
-                <span className="spec-badge">ABOUT</span>
-              </div>
-              <div className="spec-card__subhead">
-                <span>SOURCE</span>
-                <span>PARAGRAPHS ({config.about.paragraphs.length})</span>
-              </div>
-              <div className="spec-card__code">
-                {`<AboutSection headline="${config.about.headline.slice(0, 38)}..." />`}
-              </div>
-            </article>
-
-            {/* AB-02: Form Editor */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">AB-02</span>
-                <span className="spec-tag">EDITORIAL COPY</span>
-              </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">CORE HEADLINE PHILOSOPHY</label>
+              <div className="cms-block-body">
+                <div className="cms-field">
+                  <label className="cms-label">KALIMAT UTAMA (HEADLINE QUOTE)</label>
                   <input
                     type="text"
-                    className="spec-input"
+                    className="cms-input cms-input--bold"
                     value={config.about.headline}
+                    onFocus={() => setFocusedField('about-head')}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) =>
                       setConfig({
                         ...config,
@@ -857,13 +699,15 @@ export default function AdminDashboard({
                     }
                   />
                 </div>
-                {config.about.paragraphs.map((para, pIdx) => (
-                  <div key={pIdx} className="spec-field">
-                    <label className="spec-label">PARAGRAPH 0{pIdx + 1}</label>
+                {config.about.paragraphs.slice(0, 2).map((para, pIdx) => (
+                  <div key={pIdx} className="cms-field">
+                    <label className="cms-label">PARAGRAF 0{pIdx + 1}</label>
                     <textarea
-                      rows={3}
-                      className="spec-input spec-textarea"
+                      rows={2}
+                      className="cms-input cms-textarea"
                       value={para}
+                      onFocus={() => setFocusedField('about-para')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) => {
                         const newParas = [...config.about.paragraphs];
                         newParas[pIdx] = e.target.value;
@@ -876,49 +720,29 @@ export default function AdminDashboard({
                   </div>
                 ))}
               </div>
-              <div className="spec-card__subhead">
-                <span>BINDING</span>
-                <span>TEXT[]</span>
-              </div>
-              <div className="spec-card__code">
-                config.about.headline &amp; config.about.paragraphs
-              </div>
-            </article>
-          </div>
-        );
+            </section>
 
-      case 'skills':
-        return (
-          <div className="spec-grid">
-            {config.skills.map((group, sIdx) => (
-              <article key={group.category} className="spec-card">
-                <header className="spec-card__head">
-                  <span className="spec-id">
-                    SKL-{String(sIdx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="spec-tag">{group.category.toUpperCase()}</span>
-                </header>
-                <div className="spec-card__canvas spec-dot-grid skills-preview-canvas">
-                  <div className="skills-chip-wrap">
-                    {group.skills.map((skill) => (
-                      <span key={skill} className="spec-chip">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="spec-badge">
-                    {group.category.split(' ')[0].toUpperCase()}
-                  </span>
-                </div>
-                <div className="spec-card__form spec-card__form--compact">
-                  <div className="spec-field">
-                    <label className="spec-label">
-                      SKILLS (COMMA-SEPARATED)
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('skill-') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 2 // TECHNICAL TOOLCHAIN</span>
+                <span className="cms-block-badge">KOLOM KANAN HALAMAN</span>
+              </header>
+              <div className="cms-block-body">
+                {config.skills.map((group, sIdx) => (
+                  <div key={group.category} className="cms-field">
+                    <label className="cms-label">
+                      {group.category.toUpperCase()} ({group.skills.length} ITEM)
                     </label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={group.skills.join(', ')}
+                      onFocus={() => setFocusedField(`skill-${sIdx}`)}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) => {
                         const nextSkills = e.target.value
                           .split(',')
@@ -933,38 +757,38 @@ export default function AdminDashboard({
                       }}
                     />
                   </div>
-                </div>
-                <div className="spec-card__subhead">
-                  <span>DOMAIN</span>
-                  <span>{group.skills.length} ITEMS</span>
-                </div>
-                <div className="spec-card__code">
-                  {`<SkillGroup name="${group.category}" count={${group.skills.length}} />`}
-                </div>
-              </article>
-            ))}
+                ))}
+              </div>
+            </section>
           </div>
         );
 
       case 'journey':
         return (
-          <div className="spec-grid">
+          <div className="cms-blocks-stack">
             {config.journey.map((item, jIdx) => (
-              <article key={jIdx} className="spec-card">
-                <header className="spec-card__head">
-                  <span className="spec-id">
-                    JRN-{String(jIdx + 1).padStart(2, '0')}
+              <section
+                key={jIdx}
+                className={`cms-edit-block ${
+                  focusedField === `jrn-${jIdx}` ? 'cms-edit-block--active' : ''
+                }`}
+              >
+                <header className="cms-block-head">
+                  <span className="cms-block-title">
+                    MILESTONE 0{jIdx + 1} // <strong>{item.year}</strong>
                   </span>
-                  <span className="spec-tag">{item.year}</span>
+                  <span className="cms-block-badge">TIMELINE</span>
                 </header>
-                <div className="spec-card__form">
-                  <div className="spec-field-row">
-                    <div className="spec-field spec-field--narrow">
-                      <label className="spec-label">YEAR RANGE</label>
+                <div className="cms-block-body">
+                  <div className="cms-field-row">
+                    <div className="cms-field cms-field--narrow">
+                      <label className="cms-label">TAHUN</label>
                       <input
                         type="text"
-                        className="spec-input"
+                        className="cms-input cms-input--bold"
                         value={item.year}
+                        onFocus={() => setFocusedField(`jrn-${jIdx}`)}
+                        onBlur={() => setFocusedField(null)}
                         onChange={(e) => {
                           const val = e.target.value;
                           setConfig((prev) => ({
@@ -976,12 +800,14 @@ export default function AdminDashboard({
                         }}
                       />
                     </div>
-                    <div className="spec-field">
-                      <label className="spec-label">MILESTONE TITLE</label>
+                    <div className="cms-field">
+                      <label className="cms-label">JUDUL MILESTONE</label>
                       <input
                         type="text"
-                        className="spec-input"
+                        className="cms-input cms-input--bold"
                         value={item.title}
+                        onFocus={() => setFocusedField(`jrn-${jIdx}`)}
+                        onBlur={() => setFocusedField(null)}
                         onChange={(e) => {
                           const val = e.target.value;
                           setConfig((prev) => ({
@@ -994,12 +820,14 @@ export default function AdminDashboard({
                       />
                     </div>
                   </div>
-                  <div className="spec-field">
-                    <label className="spec-label">ROLE / CONTEXT</label>
+                  <div className="cms-field">
+                    <label className="cms-label">PERAN / KONTEKS</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={item.role}
+                      onFocus={() => setFocusedField(`jrn-${jIdx}`)}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) => {
                         const val = e.target.value;
                         setConfig((prev) => ({
@@ -1011,12 +839,14 @@ export default function AdminDashboard({
                       }}
                     />
                   </div>
-                  <div className="spec-field">
-                    <label className="spec-label">DESCRIPTION</label>
+                  <div className="cms-field">
+                    <label className="cms-label">DESKRIPSI</label>
                     <textarea
-                      rows={3}
-                      className="spec-input spec-textarea"
+                      rows={2}
+                      className="cms-input cms-textarea"
                       value={item.description}
+                      onFocus={() => setFocusedField(`jrn-${jIdx}`)}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) => {
                         const val = e.target.value;
                         setConfig((prev) => ({
@@ -1029,75 +859,32 @@ export default function AdminDashboard({
                     />
                   </div>
                 </div>
-                <div className="spec-card__subhead">
-                  <span>MILESTONE</span>
-                  <span>{item.year}</span>
-                </div>
-                <div className="spec-card__code">
-                  {`<Milestone year="${item.year}" title="${item.title}" />`}
-                </div>
-              </article>
+              </section>
             ))}
           </div>
         );
 
       case 'contact':
         return (
-          <div className="spec-grid">
-            {/* CNT-01: Signals Overview */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">CNT-01</span>
-                <span className="spec-tag">CHANNELS PREVIEW</span>
+          <div className="cms-blocks-stack">
+            <section
+              className={`cms-edit-block ${
+                focusedField?.startsWith('cnt-head') ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 1 // AJAKAN &amp; EMAIL UTAMA</span>
+                <span className="cms-block-badge">DIRECT INQUIRY</span>
               </header>
-              <div className="spec-card__canvas spec-dot-grid contact-preview-canvas">
-                <div className="contact-preview-headline">
-                  {config.contact.headline}
-                </div>
-                <div className="contact-preview-list">
-                  <div className="contact-preview-row">
-                    <span className="meta-k">MAIL</span>
-                    <span className="meta-v">{config.contact.email}</span>
-                  </div>
-                  <div className="contact-preview-row">
-                    <span className="meta-k">GH</span>
-                    <span className="meta-v">{config.contact.social.github}</span>
-                  </div>
-                  <div className="contact-preview-row">
-                    <span className="meta-k">IN</span>
-                    <span className="meta-v">{config.contact.social.linkedin}</span>
-                  </div>
-                  {config.contact.social.twitter && (
-                    <div className="contact-preview-row">
-                      <span className="meta-k">X</span>
-                      <span className="meta-v">{config.contact.social.twitter}</span>
-                    </div>
-                  )}
-                </div>
-                <span className="spec-badge">CONTACT</span>
-              </div>
-              <div className="spec-card__subhead">
-                <span>SOURCE</span>
-                <span>ENDPOINTS</span>
-              </div>
-              <div className="spec-card__code">
-                {`<ContactSection email="${config.contact.email}" />`}
-              </div>
-            </article>
-
-            {/* CNT-02: Contact Editor */}
-            <article className="spec-card">
-              <header className="spec-card__head">
-                <span className="spec-id">CNT-02</span>
-                <span className="spec-tag">CHANNEL CONFIGURATION</span>
-              </header>
-              <div className="spec-card__form">
-                <div className="spec-field">
-                  <label className="spec-label">CALL TO ACTION HEADLINE</label>
+              <div className="cms-block-body">
+                <div className="cms-field">
+                  <label className="cms-label">HEADLINE AJAKAN</label>
                   <input
                     type="text"
-                    className="spec-input"
+                    className="cms-input cms-input--bold"
                     value={config.contact.headline}
+                    onFocus={() => setFocusedField('cnt-head')}
+                    onBlur={() => setFocusedField(null)}
                     onChange={(e) =>
                       setConfig({
                         ...config,
@@ -1106,85 +893,116 @@ export default function AdminDashboard({
                     }
                   />
                 </div>
-                <div className="spec-field-row">
-                  <div className="spec-field">
-                    <label className="spec-label">EMAIL ADDRESS</label>
-                    <input
-                      type="email"
-                      className="spec-input"
-                      value={config.contact.email}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          contact: {
-                            ...config.contact,
-                            email: e.target.value,
-                            social: {
-                              ...config.contact.social,
-                              email: `mailto:${e.target.value}`,
-                            },
+                <div className="cms-field">
+                  <label className="cms-label">EMAIL (OTOMATIS BISA COPY 1-KLIK)</label>
+                  <input
+                    type="email"
+                    className="cms-input cms-input--bold"
+                    value={config.contact.email}
+                    onFocus={() => setFocusedField('cnt-email')}
+                    onBlur={() => setFocusedField(null)}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        contact: {
+                          ...config.contact,
+                          email: e.target.value,
+                          social: {
+                            ...config.contact.social,
+                            email: `mailto:${e.target.value}`,
                           },
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="spec-field">
-                    <label className="spec-label">GITHUB URL</label>
+                        },
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section
+              className={`cms-edit-block ${
+                focusedField === 'cnt-social' ? 'cms-edit-block--active' : ''
+              }`}
+            >
+              <header className="cms-block-head">
+                <span className="cms-block-title">BLOK 2 // TAUTAN SOSIAL MEDIA</span>
+                <span className="cms-block-badge">PROFILES &amp; CODE</span>
+              </header>
+              <div className="cms-block-body">
+                <div className="cms-field-row">
+                  <div className="cms-field">
+                    <label className="cms-label">GITHUB URL</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={config.contact.social.github}
+                      onFocus={() => setFocusedField('cnt-social')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         setConfig({
                           ...config,
                           contact: {
                             ...config.contact,
-                            social: {
-                              ...config.contact.social,
-                              github: e.target.value,
-                            },
+                            social: { ...config.contact.social, github: e.target.value },
                           },
                         })
                       }
                     />
                   </div>
-                </div>
-                <div className="spec-field-row">
-                  <div className="spec-field">
-                    <label className="spec-label">LINKEDIN URL</label>
+                  <div className="cms-field">
+                    <label className="cms-label">LINKEDIN URL</label>
                     <input
                       type="text"
-                      className="spec-input"
+                      className="cms-input cms-input--bold"
                       value={config.contact.social.linkedin}
+                      onFocus={() => setFocusedField('cnt-social')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         setConfig({
                           ...config,
                           contact: {
                             ...config.contact,
-                            social: {
-                              ...config.contact.social,
-                              linkedin: e.target.value,
-                            },
+                            social: { ...config.contact.social, linkedin: e.target.value },
                           },
                         })
                       }
                     />
                   </div>
-                  <div className="spec-field">
-                    <label className="spec-label">TWITTER / X HANDLE</label>
+                </div>
+                <div className="cms-field-row">
+                  <div className="cms-field">
+                    <label className="cms-label">INSTAGRAM URL</label>
                     <input
                       type="text"
-                      className="spec-input"
-                      value={config.contact.social.twitter || ''}
+                      className="cms-input cms-input--bold"
+                      value={config.contact.social.instagram || ''}
+                      onFocus={() => setFocusedField('cnt-social')}
+                      onBlur={() => setFocusedField(null)}
                       onChange={(e) =>
                         setConfig({
                           ...config,
                           contact: {
                             ...config.contact,
-                            social: {
-                              ...config.contact.social,
-                              twitter: e.target.value,
-                            },
+                            social: { ...config.contact.social, instagram: e.target.value },
+                          },
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="cms-field">
+                    <label className="cms-label">TWITTER / X HANDLE</label>
+                    <input
+                      type="text"
+                      className="cms-input cms-input--bold"
+                      value={config.contact.social.twitter || ''}
+                      onFocus={() => setFocusedField('cnt-social')}
+                      onBlur={() => setFocusedField(null)}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          contact: {
+                            ...config.contact,
+                            social: { ...config.contact.social, twitter: e.target.value },
                           },
                         })
                       }
@@ -1192,14 +1010,231 @@ export default function AdminDashboard({
                   </div>
                 </div>
               </div>
-              <div className="spec-card__subhead">
-                <span>BINDING</span>
-                <span>LINKS</span>
+            </section>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  // ==========================================
+  // RIGHT STICKY PANE: LIVE FRONTEND PREVIEW
+  // ==========================================
+  const renderLivePreviewPane = () => {
+    switch (activeSection) {
+      case 'identity':
+        return (
+          <div className="live-preview-paper">
+            <div className="live-dossier-card">
+              <div className="live-dossier-meta">
+                <span>DOSSIER // 00</span>
+                <span className={isHighlighted('id-loc') ? 'pv-hi' : ''}>
+                  {config.location.toUpperCase()}
+                </span>
               </div>
-              <div className="spec-card__code">
-                config.contact &amp; config.contact.social
+              <div className="live-dossier-img-wrap">
+                <img
+                  src={config.profileImage || '/src/assets/images/profile.png'}
+                  alt={config.name}
+                  className="live-dossier-img"
+                />
+                <span className="live-dossier-badge">PORTRAIT // ARCHIVE</span>
               </div>
-            </article>
+              <div className="live-dossier-info">
+                <div className="live-dossier-name-row">
+                  <h3 className={`font-serif ${isHighlighted('id-name') ? 'pv-hi' : ''}`}>
+                    {config.name}
+                  </h3>
+                  <span className={isHighlighted('id-loc') ? 'pv-hi' : ''}>
+                    {config.location}
+                  </span>
+                </div>
+                <p className={isHighlighted('id-role') ? 'pv-hi' : ''}>
+                  {config.role}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'hero':
+        return (
+          <div className="live-preview-paper live-hero-preview">
+            <h2 className="live-hero-title font-serif">
+              <span className={isHighlighted('hero-head1') ? 'pv-hi' : ''}>
+                {config.hero.headlinePart1}
+              </span>
+              <span className={`live-hero-italic ${isHighlighted('hero-head2') ? 'pv-hi' : ''}`}>
+                {config.hero.headlinePart2}
+              </span>
+            </h2>
+            <p className={`live-hero-desc ${isHighlighted('hero-copy-desc') ? 'pv-hi' : ''}`}>
+              {config.hero.description}
+            </p>
+            <div className={`live-hero-ctas ${isHighlighted('hero-copy-cta') ? 'pv-hi' : ''}`}>
+              <span className="live-btn-pri">{config.hero.ctaPrimary} ↓</span>
+              <span className="live-btn-sec">{config.hero.ctaSecondary} ↗</span>
+            </div>
+          </div>
+        );
+
+      case 'projects':
+        if (!selectedProject) return null;
+        return (
+          <div className="live-project-preview-wrap">
+            <div className="live-preview-switcher">
+              <button
+                type="button"
+                className={`spec-btn spec-btn--mini ${
+                  projectPreviewMode === 'card' ? 'spec-btn--solid' : ''
+                }`}
+                onClick={() => setProjectPreviewMode('card')}
+              >
+                Tampilan Kartu
+              </button>
+              <button
+                type="button"
+                className={`spec-btn spec-btn--mini ${
+                  projectPreviewMode === 'modal' ? 'spec-btn--solid' : ''
+                }`}
+                onClick={() => setProjectPreviewMode('modal')}
+              >
+                Tampilan Modal Memanjang
+              </button>
+            </div>
+
+            {projectPreviewMode === 'card' ? (
+              <div className="live-preview-paper">
+                <div className="live-work-card">
+                  <div className="live-work-media">
+                    <img src={selectedProject.image} alt={selectedProject.title} />
+                  </div>
+                  <div className="live-work-body">
+                    <div className={`live-work-meta ${isHighlighted('proj-meta') ? 'pv-hi' : ''}`}>
+                      <span>{selectedProject.category.toUpperCase()}</span>
+                      <span>{selectedProject.year}</span>
+                    </div>
+                    <h3 className={`live-work-title font-serif ${isHighlighted('proj-title') ? 'pv-hi' : ''}`}>
+                      {selectedProject.title}
+                    </h3>
+                    <p className={`live-work-tagline ${isHighlighted('proj-tagline') ? 'pv-hi' : ''}`}>
+                      {selectedProject.tagline}
+                    </p>
+                    <div className={`live-work-tags ${isHighlighted('proj-tech') ? 'pv-hi' : ''}`}>
+                      {selectedProject.technologies.slice(0, 4).map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="live-preview-paper">
+                <div className="live-modal-mini">
+                  <div className="live-modal-mini-head">
+                    <span>{selectedProject.category.toUpperCase()} / {selectedProject.year}</span>
+                    <X size={13} />
+                  </div>
+                  <div className="live-modal-mini-grid">
+                    <div className="live-modal-mini-media">
+                      <img src={selectedProject.image} alt={selectedProject.title} />
+                    </div>
+                    <div className="live-modal-mini-body">
+                      <h4 className={`font-serif ${isHighlighted('proj-title') ? 'pv-hi' : ''}`}>
+                        {selectedProject.title}
+                      </h4>
+                      <p className={`live-modal-mini-tag ${isHighlighted('proj-tagline') ? 'pv-hi' : ''}`}>
+                        {selectedProject.tagline}
+                      </p>
+                      <p className={`live-modal-mini-desc ${isHighlighted('proj-desc') ? 'pv-hi' : ''}`}>
+                        {selectedProject.description}
+                      </p>
+                      <div className={`live-work-tags ${isHighlighted('proj-tech') ? 'pv-hi' : ''}`}>
+                        {selectedProject.technologies.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                      {selectedProject.liveUrl && (
+                        <span className="live-btn-pri live-btn-sm">
+                          Launch Application <ExternalLink size={11} />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+
+      case 'about':
+        return (
+          <div className="live-preview-paper live-about-preview">
+            <h3 className={`live-about-quote font-serif ${isHighlighted('about-head') ? 'pv-hi' : ''}`}>
+              &ldquo;{config.about.headline}&rdquo;
+            </h3>
+            <div className={`live-about-paras ${isHighlighted('about-para') ? 'pv-hi' : ''}`}>
+              {config.about.paragraphs.slice(0, 2).map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+            <div className="live-skills-grid">
+              {config.skills.map((group, idx) => (
+                <div
+                  key={group.category}
+                  className={`live-skill-box ${
+                    isHighlighted(`skill-${idx}`) ? 'pv-hi' : ''
+                  }`}
+                >
+                  <strong>{group.category}</strong>
+                  <span>{group.skills.join(' · ')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'journey':
+        return (
+          <div className="live-preview-paper live-journey-preview">
+            {config.journey.map((item, idx) => (
+              <div
+                key={idx}
+                className={`live-journey-row ${
+                  isHighlighted(`jrn-${idx}`) ? 'pv-hi' : ''
+                }`}
+              >
+                <span className="live-journey-year">{item.year}</span>
+                <div>
+                  <strong className="font-serif">{item.title}</strong>
+                  <div className="live-journey-role">{item.role}</div>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+
+      case 'contact':
+        return (
+          <div className="live-preview-paper live-contact-preview">
+            <h3 className={`live-contact-head font-serif ${isHighlighted('cnt-head') ? 'pv-hi' : ''}`}>
+              {config.contact.headline}
+            </h3>
+            <div className={`live-contact-email ${isHighlighted('cnt-email') ? 'pv-hi' : ''}`}>
+              <span className="font-serif">{config.contact.email}</span>
+              <span className="live-copy-chip">
+                <Copy size={11} /> Copy
+              </span>
+            </div>
+            <div className={`live-contact-socials ${isHighlighted('cnt-social') ? 'pv-hi' : ''}`}>
+              {config.contact.social.github && <span>GitHub</span>}
+              {config.contact.social.linkedin && <span>LinkedIn</span>}
+              {config.contact.social.instagram && <span>Instagram</span>}
+              {config.contact.social.twitter && <span>Twitter</span>}
+            </div>
           </div>
         );
 
@@ -1209,11 +1244,14 @@ export default function AdminDashboard({
   };
 
   return (
-    <div className="spec-cms-overlay" role="dialog" aria-modal="true" aria-label="Portfolio Studio Editor">
+    <div
+      className="spec-cms-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Portfolio Studio Editor"
+    >
       <div className="spec-cms-container">
-        {/* ========================================================
-            HERO SPEC HEADER CARD (Direct reference to Photo 1)
-            ======================================================== */}
+        {/* HERO SPEC HEADER CARD (Photo 1 Aesthetic) */}
         <section className="spec-hero-card">
           <div className="spec-hero-left">
             <div className="spec-hero-ref">
@@ -1222,7 +1260,7 @@ export default function AdminDashboard({
             <h1 className="spec-hero-title">PORTFOLIO STUDIO</h1>
             <div className="spec-hero-rule" />
             <p className="spec-hero-subtitle">
-              MODULAR PORTFOLIO CONFIGURATION &amp; ASSET SPECIFICATION
+              SYNCED LIVE EDITOR — EDIT DI KIRI, PREVIEW LANGSUNG DI KANAN
             </p>
 
             <div className="spec-hero-actions">
@@ -1237,7 +1275,7 @@ export default function AdminDashboard({
                 ) : (
                   <Save size={13} />
                 )}
-                <span>{isSaving ? 'SAVING SPEC...' : 'SAVE & DEPLOY'}</span>
+                <span>{isSaving ? 'MENYIMPAN...' : 'SAVE & DEPLOY'}</span>
               </button>
 
               <button
@@ -1246,7 +1284,7 @@ export default function AdminDashboard({
                 onClick={onClose}
                 title="Close Editor and Return to Site (Esc)"
               >
-                <span>RETURN TO SITE</span>
+                <span>KEMBALI KE WEB</span>
                 <ArrowUpRight size={13} />
               </button>
             </div>
@@ -1265,12 +1303,7 @@ export default function AdminDashboard({
               <X size={14} />
             </button>
 
-            {/* Barcode Decoration matching Photo 1 */}
-            <svg
-              className="spec-barcode"
-              viewBox="0 0 220 44"
-              aria-hidden="true"
-            >
+            <svg className="spec-barcode" viewBox="0 0 220 44" aria-hidden="true">
               {[
                 [0, 3], [5, 1], [8, 2], [13, 4], [19, 1], [23, 2], [27, 1],
                 [31, 3], [37, 2], [41, 1], [44, 4], [50, 2], [54, 1], [58, 3],
@@ -1285,7 +1318,6 @@ export default function AdminDashboard({
               ))}
             </svg>
 
-            {/* Status Sub-panel matching Photo 1 INSTALLATION box */}
             <div className="spec-install-box">
               <div className="spec-install-head">
                 <span>STATUS // {activeSectionMeta.code}</span>
@@ -1298,7 +1330,7 @@ export default function AdminDashboard({
                   </span>
                 ) : (
                   <span>
-                    {activeSectionMeta.label} — {activeSectionMeta.summary}
+                    <strong>{activeSectionMeta.label}</strong> — {activeSectionMeta.summary}
                   </span>
                 )}
               </div>
@@ -1308,9 +1340,7 @@ export default function AdminDashboard({
           </div>
         </section>
 
-        {/* ========================================================
-            SECTION NAVIGATION TABS
-            ======================================================== */}
+        {/* MODULE NAVIGATION TABS */}
         <nav className="spec-nav-strip" aria-label="Editor Modules">
           {SECTIONS.map((sec) => {
             const isActive = sec.id === activeSection;
@@ -1328,10 +1358,24 @@ export default function AdminDashboard({
           })}
         </nav>
 
-        {/* ========================================================
-            MAIN 2-COLUMN SPEC CARD GRID
-            ======================================================== */}
-        <main className="spec-workspace">{renderSectionContent()}</main>
+        {/* SPLIT-PANE WORKSPACE: EDITOR LEFT + STICKY LIVE PREVIEW RIGHT */}
+        <main className="cms-split-workspace">
+          <div className="cms-editor-pane">{renderEditorPane()}</div>
+
+          <aside className="cms-preview-pane" aria-label="Live Frontend Preview">
+            <div className="cms-preview-card">
+              <header className="cms-block-head">
+                <span className="cms-block-title">
+                  LIVE PREVIEW // <strong>{activeSectionMeta.label}</strong>
+                </span>
+                <span className="cms-block-badge">REAL-TIME</span>
+              </header>
+              <div className="cms-preview-stage spec-dot-grid">
+                {renderLivePreviewPane()}
+              </div>
+            </div>
+          </aside>
+        </main>
       </div>
     </div>
   );

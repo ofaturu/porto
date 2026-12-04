@@ -1,0 +1,391 @@
+/* ========================================================
+   UI 1: SPLIT EDITORIAL DOSSIER + INTERACTIVE PROJECT STAGE
+   Zero overlap between portrait, projects, and hero headline
+   ======================================================== */
+
+.hero-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.35rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  align-items: stretch;
+}
+
+/* ========================================================
+   LEFT: IDENTITY DOSSIER CARD
+   ======================================================== */
+.hero-dossier {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.hero-dossier__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-dossier__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.hero-dossier__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-secondary);
+}
+
+.hero-dossier__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(15%) contrast(1.04);
+  transition: transform var(--transition-slow), filter var(--transition-normal);
+}
+
+.hero-dossier__frame:hover .hero-dossier__img {
+  transform: scale(1.025);
+  filter: grayscale(0%) contrast(1.06);
+}
+
+.hero-dossier__badge {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  background: rgba(245, 244, 240, 0.94);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.625rem;
+  color: var(--text-primary);
+}
+
+.hero-dossier__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hero-dossier__name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hero-dossier__name {
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.hero-dossier__loc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hero-dossier__role {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.hero-dossier__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.hero-dossier__skill {
+  font-size: 0.6875rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+}
+
+/* ========================================================
+   RIGHT: INTERACTIVE PROJECT STAGE
+   ======================================================== */
+.hero-stage {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.hero-stage__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero-stage__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.75rem;
+}
+
+.hero-stage__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.45rem;
+  background: var(--text-primary);
+  color: var(--text-inverted);
+  border-radius: var(--radius-xs);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.hero-stage__cat {
+  color: var(--text-secondary);
+}
+
+.hero-stage__sep {
+  color: var(--text-muted);
+}
+
+.hero-stage__year {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.hero-stage__links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-stage__ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hero-stage__ext:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.hero-stage__case-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.hero-stage__case-btn:hover {
+  border-bottom-color: var(--text-primary);
+}
+
+/* Stage Body */
+.hero-stage__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem;
+  align-items: center;
+  animation: heroStageFadeIn 0.35s var(--ease-editorial);
+}
+
+@keyframes heroStageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stage__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.hero-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.hero-stage__media:hover .hero-stage__img {
+  transform: scale(1.03);
+}
+
+.hero-stage__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.hero-stage__title {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.hero-stage__tagline {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.hero-stage__desc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-stage__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.hero-stage__chip {
+  font-size: 0.6875rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Bottom Project Selector Strip */
+.hero-stage__selector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hero-stage__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: left;
+  transition: all var(--transition-fast);
+  min-width: 0;
+}
+
+.hero-stage__tab:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.hero-stage__tab--active {
+  background: var(--text-primary);
+  color: var(--text-inverted);
+  border-color: var(--text-primary);
+}
+
+.hero-stage__tab--active:hover {
+  background: #2b2b2b;
+  border-color: #2b2b2b;
+}
+
+.hero-stage__tab-meta {
+  font-size: 0.6875rem;
+  opacity: 0.72;
+}
+
+.hero-stage__tab-title {
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================================
+   RESPONSIVE BREAKPOINTS
+   ======================================================== */
+@media (max-width: 960px) {
+  .hero-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-dossier__frame {
+    max-width: 340px;
+  }
+
+  .hero-stage__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-stage__selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

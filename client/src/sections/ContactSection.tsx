@@ -2,7 +2,18 @@ import { useState, FormEvent } from 'react';
 import { PortfolioConfig } from '../types';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
-import { Mail, Github, Linkedin, Twitter, ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Mail,
+  Github,
+  Linkedin,
+  Twitter,
+  Instagram,
+  ArrowUpRight,
+  CheckCircle2,
+  AlertCircle,
+  Copy,
+  Check,
+} from 'lucide-react';
 import './ContactSection.css';
 
 interface ContactSectionProps {
@@ -19,6 +30,13 @@ export default function ContactSection({ contact }: ContactSectionProps) {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState<string>('');
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(contact.email).catch(() => {});
+    setEmailCopied(true);
+    setTimeout(() => setEmailCopied(false), 2000);
+  };
 
   const validateForm = () => {
     if (!formData.name.trim()) return 'Please enter your name.';
@@ -70,7 +88,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
     <section className="contact-section section-spacing" id="contact">
       <div className="site-container">
         <SectionHeading
-          index="05"
+          index="04"
           category="COLLABORATE"
           title="Get In Touch"
           description="Initiate a dialogue for engineering collaborations, design consultations, or new projects."
@@ -88,13 +106,24 @@ export default function ContactSection({ contact }: ContactSectionProps) {
 
             <div className="contact-direct-link-wrap">
               <span className="label-caps">DIRECT INQUIRY</span>
-              <a
-                href={contact.social.email}
-                className="contact-email-link font-serif"
-              >
-                <span>{contact.email}</span>
-                <ArrowUpRight size={20} />
-              </a>
+              <div className="contact-email-row">
+                <a
+                  href={contact.social.email}
+                  className="contact-email-link font-serif"
+                >
+                  <span>{contact.email}</span>
+                  <ArrowUpRight size={20} />
+                </a>
+                <button
+                  type="button"
+                  className={`contact-copy-btn font-mono ${emailCopied ? 'contact-copy-btn--done' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {emailCopied ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{emailCopied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
             </div>
 
             <div className="contact-social-block">
@@ -114,7 +143,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                 )}
                 {contact.social.linkedin && (
                   <a
-                    href={contact.social.linkedin}
+                    href={contact.social.linkedin.trim()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-social-pill"
@@ -134,6 +163,18 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                   >
                     <Twitter size={15} />
                     <span>Twitter</span>
+                  </a>
+                )}
+                {contact.social.instagram && (
+                  <a
+                    href={contact.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-social-pill"
+                    aria-label="Instagram Profile"
+                  >
+                    <Instagram size={15} />
+                    <span>Instagram</span>
                   </a>
                 )}
               </div>

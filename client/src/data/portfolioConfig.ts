@@ -4,6 +4,7 @@ export const portfolioConfig: PortfolioConfig = {
   name: "Ofaturu",
   role: "Creative Developer & Software Engineer",
   location: "Indonesia",
+  profileImage: "/uploads/profile-1795107042861.png",
   status: {
     available: true,
     text: "Available for Select Projects & Roles",
@@ -91,7 +92,7 @@ export const portfolioConfig: PortfolioConfig = {
   ],
   journey: [
     {
-      year: "2026 — Present",
+      year: "2024 - Present",
       title: "Full-Stack & Creative Engineering",
       role: "Independent Development & Client Projects",
       description:
@@ -99,7 +100,7 @@ export const portfolioConfig: PortfolioConfig = {
       tags: ["TypeScript", "Express", "React", "WebGL"],
     },
     {
-      year: "2024 — 2025",
+      year: "2023 - 2024",
       title: "Interactive Systems & Game Development",
       role: "Unity & C# Simulation Projects",
       description:
@@ -107,7 +108,7 @@ export const portfolioConfig: PortfolioConfig = {
       tags: ["Unity", "C#", "HLSL", "Physics"],
     },
     {
-      year: "2023 — 2024",
+      year: "2022 - 2023",
       title: "Foundational Software Engineering",
       role: "Web Systems & Academic Projects",
       description:
@@ -123,7 +124,8 @@ export const portfolioConfig: PortfolioConfig = {
     social: {
       email: "mailto:ofaturu@gmail.com",
       github: "https://github.com/ofaturu",
-      linkedin: "https://linkedin.com/faturu",
+      linkedin: "https://www.linkedin.com/in/faturu",
+      instagram: "https://instagram.com/ofaturu",
     },
   },
 };

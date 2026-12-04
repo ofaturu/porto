@@ -11,7 +11,7 @@ export default function JourneySection({ journey }: JourneySectionProps) {
     <section className="journey-section section-spacing" id="journey">
       <div className="site-container">
         <SectionHeading
-          index="04"
+          index="03"
           category="CHRONOLOGY"
           title="Development Journey"
           description="A chronological progression through software design, real-time graphics, and systems architecture."
