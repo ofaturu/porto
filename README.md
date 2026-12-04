@@ -1,4 +1,4 @@
-# Minimalist Orbiting Developer Portfolio
+# Developer Portfolio
 
 An art-directed, editorial developer portfolio featuring a signature mathematically-governed orbital project showcase engine around a central monochrome portrait.
 
